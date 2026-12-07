@@ -1,164 +1,235 @@
 
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Code2,
-  Palette,
-  Monitor,
-  Printer,
-} from "lucide-react";
+import { useState } from "react";
 
-const services = [
-  { label: "Web Design & Development", icon: Monitor },
-  { label: "Software Solutions", icon: Code2 },
-  { label: "Creative Design", icon: Palette },
-  { label: "Digital Printing", icon: Printer },
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
-export default function Hero() {
+const features = [
+  { icon: "◇", title: "Creative Excellence" },
+  { icon: "ϟ", title: "Fast & Reliable" },
+  { icon: "⬡", title: "Trusted Partner" },
+];
+
+export default function HeroSection() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <section className="relative isolate flex min-h-[500px] h-[min(590px,calc(100svh-80px))] overflow-hidden bg-[#071522] text-white">
+    <section
+      className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-[#061321] text-white sm:min-h-[680px] lg:min-h-[660px]"
+      style={{
+        backgroundImage: "url('/images/lapsa-hero-background.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      {/* BACKGROUND OVERLAY */}
+      <div className="absolute inset-0 -z-10 bg-[#061321]/45" />
 
-      {/* BACKGROUND IMAGE */}
-      <div className="absolute inset-0 -z-20">
-        <Image
-          src="/images/CDG_blog_post_image_01-850x412.jpg"
-          alt="Modern digital technology and creative workspace"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </div>
+      {/* LEFT-SIDE TEXT READABILITY */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061321]/95 via-[#061321]/85 via-[43%] to-[#061321]/10" />
 
-      {/* SOLID DARK OVERLAY */}
-      <div className="absolute inset-0 -z-10 bg-[#071522]/65" />
+      {/* NAVIGATION */}
+      <header className="hidden relative z-30 mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-[5.5%]">
+        <div className="flex h-[82px] items-center justify-between border-b border-white/[0.12] lg:h-[94px]">
 
-      {/* ADDITIONAL IMAGE CONTRAST */}
-      <div className="absolute inset-0 -z-10 bg-black/15" />
-
-      {/* HERO CONTENT */}
-      <div className="mx-auto flex w-full max-w-[1500px] items-center px-5 py-16 sm:px-10 lg:px-16">
-
-        <div className="max-w-[850px]">
-
-          {/* BRAND LABEL */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-7 flex items-center gap-3"
+          {/* LOGO */}
+          <Link
+            href="/"
+            aria-label="Lapsa Web and Graphics home"
+            className="flex shrink-0 flex-col"
           >
-            <span className="h-[2px] w-9 bg-[#f28c28]" />
-
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/85 sm:text-xs">
-              Lapsa Web and Graphics
+            <span className="text-[29px] font-semibold leading-none tracking-[0.12em] sm:text-[34px]">
+              L<span className="text-[#ff7900]">A</span>PSA
             </span>
-          </motion.div>
+
+            <span className="mt-1 text-[8px] font-medium tracking-[0.36em] text-white/80 sm:text-[9px]">
+              WEB AND GRAPHICS
+            </span>
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+          <nav className="hidden items-center gap-7 lg:flex xl:gap-10">
+            {navigation.map((item, index) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`relative py-3 text-[14px] font-medium transition-colors duration-300 hover:text-[#ff7900] xl:text-[15px] ${
+                  index === 0 ? "text-white" : "text-white/85"
+                }`}
+              >
+                {item.label}
+
+                {index === 0 && (
+                  <span className="absolute -bottom-[2px] left-0 h-[3px] w-full bg-[#ff7900]" />
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          {/* CONTACT BUTTON */}
+          <Link
+            href="/contact"
+            className="hidden h-[44px] items-center gap-4 rounded-full border border-white/65 px-6 text-[13px] font-semibold transition-all duration-300 hover:border-[#ff7900] hover:bg-[#ff7900] hover:text-[#061321] lg:flex"
+          >
+            Let's Talk
+            <span className="text-lg text-[#ff7900]">→</span>
+          </Link>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] rounded-full border border-white/30 lg:hidden"
+          >
+            <span
+              className={`h-[2px] w-5 bg-white transition-transform ${
+                menuOpen ? "translate-y-[4px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`h-[2px] w-5 bg-white transition-transform ${
+                menuOpen ? "-translate-y-[4px] -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* MOBILE NAVIGATION */}
+        {menuOpen && (
+          <nav className="absolute left-4 right-4 top-[74px] rounded-xl border border-white/10 bg-[#091a2b] p-5 shadow-2xl lg:hidden">
+            <div className="flex flex-col">
+              {navigation.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-white/[0.08] py-3 text-sm text-white/85 hover:text-[#ff7900]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="mt-4 flex h-11 items-center justify-center rounded-full bg-[#ff7900] text-sm font-bold text-[#061321]"
+              >
+                Let's Talk →
+              </Link>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* MAIN CONTENT */}
+      <main className="relative mx-auto flex w-full max-w-[1600px] flex-1 items-center px-5 py-9 sm:px-8 sm:py-10 lg:px-12 lg:py-7 xl:px-[5.5%]">
+        <div className="w-full max-w-[790px]">
+
+          {/* EYEBROW */}
+          <div className="mb-5 flex items-center gap-4">
+            <span className="h-[3px] w-12 shrink-0 bg-[#ff7900]" />
+
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-[12px] sm:tracking-[0.2em]">
+              Innovation
+              <span className="mx-2 text-[#ff7900]">•</span>
+              Creativity
+              <span className="mx-2 text-[#ff7900]">•</span>
+              Impact
+            </p>
+          </div>
 
           {/* HEADLINE */}
-          <motion.h1
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1 }}
-            className="max-w-[850px] text-[clamp(2.8rem,6.5vw,5.8rem)] font-bold leading-[1.04] tracking-[-0.045em]"
-          >
-            We Build Digital
-            <br />
+          <h1 className="max-w-[790px] text-[clamp(2.45rem,5.4vw,5.3rem)] font-bold leading-[0.99] tracking-[-0.055em]">
+            <span className="block">Design That</span>
 
-            <span className="text-[#f28c28]">
-              Experiences.
+            <span className="block text-[#ff7900]">
+              Moves.
             </span>
 
-            <br />
+            <span className="mt-1 block">
+              Technology That
+            </span>
 
-            We Create Impact.
-          </motion.h1>
+            <span className="block">
+              Moves You{" "}
+              <span className="text-[#0797f5]">
+                Forward.
+              </span>
+            </span>
+          </h1>
 
           {/* DESCRIPTION */}
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-6 max-w-[590px] text-sm leading-7 text-white/80 sm:text-base sm:leading-8"
-          >
-            We combine technology, creative design and digital innovation
-            to help businesses build powerful brands, exceptional
-            digital experiences and solutions that move them forward.
-          </motion.p>
+          <p className="mt-5 max-w-[550px] text-[13px] leading-[1.7] text-white/85 sm:text-[15px]">
+            We bring creativity and technology together to build
+            exceptional websites, digital solutions and visual
+            identities that help ambitious businesses grow.
+          </p>
 
           {/* BUTTONS */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
+          <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 bg-[#f28c28] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#101b27] transition-all duration-300 hover:bg-[#ffab52]"
+              className="group inline-flex h-[50px] items-center justify-center gap-5 rounded-full bg-[#ff7900] px-7 text-[12px] font-bold text-[#071321] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff941f] sm:h-[54px] sm:px-8 sm:text-[13px]"
             >
-              Let's Build Something
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              Let's Create Something
+
+              <span className="text-xl transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
             </Link>
 
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-3 border border-white/50 bg-white/5 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15"
+              className="group inline-flex h-[50px] items-center gap-3 rounded-full border border-white/65 px-5 text-[12px] font-semibold text-white transition-all duration-300 hover:border-[#0797f5] hover:bg-white/10 sm:h-[54px] sm:px-6 sm:text-[13px]"
             >
-              Explore Our Work
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/60 text-[10px] group-hover:border-[#0797f5] group-hover:text-[#0797f5]">
+                ▶
+              </span>
+
+              Watch Our Work
             </Link>
-          </motion.div>
-
-          {/* BRAND STATEMENT */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-9 flex items-center gap-3"
-          >
-            <span className="h-px w-8 bg-white/35" />
-
-            <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/60 sm:text-[10px]">
-              Technology · Creativity · Innovation
-            </span>
-          </motion.div>
-
+          </div>
         </div>
-      </div>
+      </main>
 
-      {/* BOTTOM SERVICE STRIP */}
-      <div className="absolute bottom-0 left-0 right-0 border-t border-white/15 bg-[#071522]/75 backdrop-blur-md">
-        <div className="mx-auto grid max-w-[1500px] grid-cols-2 gap-y-4 px-5 py-4 sm:px-10 md:grid-cols-4 md:gap-5 lg:px-16 lg:py-5">
-
-          {services.map((service, index) => (
+      {/* FEATURE STRIP */}
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-6 sm:px-8 sm:pb-7 lg:px-12 xl:px-[5.5%]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/30 pt-4 sm:gap-x-9 sm:pt-5">
+          {features.map((feature, index) => (
             <div
-              key={service.label}
+              key={feature.title}
               className={`flex items-center gap-3 ${
-                index > 0
-                  ? "md:border-l md:border-white/15 md:pl-6"
+                index !== 0
+                  ? "sm:border-l sm:border-white/35 sm:pl-7"
                   : ""
               }`}
             >
-              <service.icon className="h-4 w-4 shrink-0 text-[#f28c28]" />
+              <span className="text-[27px] leading-none text-[#ff7900]">
+                {feature.icon}
+              </span>
 
-              <span className="text-[10px] font-medium tracking-wide text-white/85 sm:text-xs">
-                {service.label}
+              <span className="whitespace-nowrap text-[10px] font-semibold text-white/90 sm:text-[12px]">
+                {feature.title}
               </span>
             </div>
           ))}
-
         </div>
       </div>
 
       {/* BOTTOM ACCENT */}
-      <div className="absolute bottom-0 left-0 z-10 h-[2px] w-20 bg-[#f28c28]" />
-
+      <div className="absolute bottom-0 left-0 h-[3px] w-24 bg-[#ff7900]" />
     </section>
   );
 }

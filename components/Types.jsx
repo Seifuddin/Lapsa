@@ -1,191 +1,169 @@
+
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Heart, ShoppingBag, Building2, Globe, User, Sparkles } from "lucide-react";
+import {
+  HeartPulse,
+  GraduationCap,
+  Building2,
+  Handshake,
+  UserRound,
+  BriefcaseBusiness,
+  ArrowUpRight,
+  Globe2,
+} from "lucide-react";
 
 const websiteTypes = [
   {
+    number: "01",
+    title: "Healthcare Websites",
+    description:
+      "Professional websites for hospitals, clinics and healthcare providers.",
+    icon: HeartPulse,
+  },
+  {
+    number: "02",
     title: "School Websites",
-    desc: "Modern platforms for learning, communication, and student engagement.",
-    image: "/images/school-admission-web-banner-design-education-website-homepage-landing-page-hero-section_755018-629~2.jpg",
-    tag: "Education",
+    description:
+      "Modern websites for schools, academies and educational institutions.",
     icon: GraduationCap,
-    color: "from-blue-500 to-blue-600",
-    bg: "bg-blue-50",
   },
   {
-    title: "Hospital Websites",
-    desc: "Clean, accessible systems for patient care, bookings, and information.",
-    image: "/images/images - 2026-08-29T213242.474~2.jpg",
-    tag: "Healthcare",
-    icon: Heart,
-    color: "from-rose-500 to-rose-600",
-    bg: "bg-rose-50",
-  },
-  {
-    title: "E-Commerce Stores",
-    desc: "High-converting online shops designed to maximize sales.",
-    image: "/images/a50a13168411771.644ea2a6b2810.jpg",
-    tag: "Business",
-    icon: ShoppingBag,
-    color: "from-orange-500 to-orange-600",
-    bg: "bg-orange-50",
-  },
-  {
-    title: "Corporate Websites",
-    desc: "Professional digital presence that builds trust and authority.",
-    image: "/images/f9f15454bea502421bd1b4da5fd604b0~3.jpg",
-    tag: "Enterprise",
+    number: "03",
+    title: "Business Websites",
+    description:
+      "Powerful online platforms for startups, SMEs and established businesses.",
     icon: Building2,
-    color: "from-indigo-500 to-indigo-600",
-    bg: "bg-indigo-50",
   },
   {
-    title: "NGO & Charity Websites",
-    desc: "Impact-driven platforms to tell stories and drive donations.",
-    image: "/images/divi-plus-nonprofit-theme-hero.webp",
-    tag: "Non-Profit",
-    icon: Globe,
-    color: "from-emerald-500 to-emerald-600",
-    bg: "bg-emerald-50",
+    number: "04",
+    title: "NGO & Organization Websites",
+    description:
+      "Digital platforms that communicate missions, projects and impact.",
+    icon: Handshake,
   },
   {
+    number: "05",
     title: "Portfolio Websites",
-    desc: "Showcase your work with style and clarity.",
-    image: "/images/images - 2026-08-29T214340.131.jpg",
-    tag: "Personal Brand",
-    icon: User,
-    color: "from-purple-500 to-purple-600",
-    bg: "bg-purple-50",
+    description:
+      "Distinctive personal websites for professionals, creatives and brands.",
+    icon: UserRound,
+  },
+  {
+    number: "06",
+    title: "Corporate Websites",
+    description:
+      "Professional digital identities for companies and growing institutions.",
+    icon: BriefcaseBusiness,
   },
 ];
 
 export default function WebsiteTypes() {
   return (
-    <section className="py-20 bg-white relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50/30 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-50/20 rounded-full blur-3xl" />
+    <section className="relative overflow-hidden bg-[#f7f9fc] py-12 sm:py-14 lg:py-16">
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-4">
-            <Sparkles className="w-4 h-4 text-blue-600" />
-            <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">
-              What We Build
-            </span>
+      <div className="mx-auto max-w-[1250px] px-4 sm:px-6 lg:px-8">
+
+        {/* SECTION HEADER */}
+        <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-9 sm:flex-row sm:items-end">
+
+          <div className="max-w-[570px]">
+
+            <div className="mb-3 flex items-center gap-2">
+              <span className="h-[2px] w-7 bg-[#f28c28]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#087eab]">
+                What We Create
+              </span>
+            </div>
+
+            <h2 className="text-[26px] font-bold leading-tight tracking-[-0.04em] text-[#102b40] sm:text-[32px]">
+              Websites Built for
+              <span className="text-[#087eab]"> Every Ambition.</span>
+            </h2>
+
+            <p className="mt-2 max-w-[480px] text-[12px] leading-6 text-[#64748b] sm:text-[13px]">
+              From growing businesses to established institutions,
+              we create digital experiences designed around your goals.
+            </p>
+
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-            Websites Tailored for{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-orange-500 bg-clip-text text-transparent">
-              Every Industry
-            </span>
-          </h2>
+          <Link
+            href="/contact"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 text-[12px] font-bold text-[#087eab] transition-colors hover:text-[#f28c28]"
+          >
+            Discuss Your Project
 
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto rounded-full mt-4" />
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+          </Link>
 
-          <p className="mt-4 text-sm text-slate-500 max-w-2xl mx-auto">
-            We don't build generic websites—we create platforms designed
-            specifically for your audience, goals, and industry needs.
-          </p>
-        </motion.div>
-
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {websiteTypes.map((type, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-              className="group relative rounded-xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              {/* Image */}
-              <div className="relative h-44 overflow-hidden bg-slate-100">
-                <Image
-                  src={type.image}
-                  alt={type.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent" />
-                
-                {/* Tag */}
-                <div className="absolute top-4 left-4">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r ${type.color} shadow-lg`}>
-                    <type.icon className="w-3 h-3" />
-                    {type.tag}
-                  </span>
-                </div>
-
-                {/* Icon Circle */}
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                  <type.icon className="w-5 h-5 text-white/70" />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  {type.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">
-                  {type.desc}
-                </p>
-
-                {/* Learn More Link */}
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-blue-600 hover:text-orange-500 transition-colors group/link"
-                >
-                  View Examples
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
-                </Link>
-              </div>
-            </motion.div>
-          ))}
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-14 text-center"
-        >
-          <div className="hidden inline-flexflex-wrap items-center gap-6 px-8 py-5 bg-gradient-to-r from-blue-50 to-orange-50 rounded-2xl border border-blue-100">
-            <div className="text-left">
-              <p className="text-sm font-semibold text-slate-900">
-                Ready to build your website?
-              </p>
-              <p className="text-xs text-slate-500">
-                Let's create something amazing together
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-blue-600 to-orange-500 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-orange-200/50 transition-all duration-300 group"
-            >
-              Start Your Project
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+        {/* WEBSITE CATEGORY GRID */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+
+          {websiteTypes.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                href="/contact"
+                key={item.number}
+                className="group relative flex min-h-[142px] flex-col overflow-hidden rounded-xl border border-[#e5ebf1] bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#b9d9e8] hover:shadow-[0_12px_30px_rgba(8,47,73,0.08)] sm:min-h-[155px] sm:p-5"
+              >
+
+                {/* TOP ROW */}
+                <div className="mb-3 flex items-center justify-between">
+
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#eaf5fa] text-[#087eab] transition-colors duration-300 group-hover:bg-[#087eab] group-hover:text-white">
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  </div>
+
+                  <span className="text-[10px] font-semibold tracking-widest text-[#b5c2cd]">
+                    {item.number}
+                  </span>
+
+                </div>
+
+                {/* CONTENT */}
+                <h3 className="text-[12px] font-bold leading-snug text-[#102b40] sm:text-[14px]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-1.5 text-[10px] leading-[1.6] text-[#718096] sm:text-[11px]">
+                  {item.description}
+                </p>
+
+                {/* HOVER ACCENT */}
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#f28c28] transition-all duration-300 group-hover:w-full" />
+
+              </Link>
+            );
+          })}
+
+        </div>
+
+        {/* COMPACT FOOTER */}
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e5ebf1] pt-4">
+
+          <div className="flex items-center gap-2">
+            <Globe2 className="h-4 w-4 text-[#087eab]" />
+
+            <p className="text-[10px] font-medium text-[#64748b] sm:text-[11px]">
+              Your business deserves a stronger online presence.
+            </p>
           </div>
-        </motion.div>
+
+          <Link
+            href="/contact"
+            className="shrink-0 text-[10px] font-bold text-[#f28c28] hover:text-[#087eab] sm:text-[11px]"
+          >
+            Get Started →
+          </Link>
+
+        </div>
+
       </div>
     </section>
   );
